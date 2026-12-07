@@ -35,7 +35,7 @@ open Declarations
 open EConstr
 
 let debug_print_goals = false
-let debug_print_tacs = true
+let debug_print_tacs = false
 
 (****************)
 (* Proofs stuff *)
@@ -202,8 +202,6 @@ let constr_of_constr_loc_in cstr_loc f =
 
 let replace_in hid cstr_pat cstr = Equality.replace_in_clause_maybe_by None cstr_pat cstr (Locusops.onHyp hid) None
 
-let print_subgoals lemma = Feedback.msg_notice (Printer.pr_open_subgoals (Declare.Proof.get lemma))
-
 (* Makes real Rocq tactics and applies them. *)
 let rec build_tac_atom ta = match ta with
   | INTROS idl -> 
@@ -273,6 +271,8 @@ let rec build_tac_atom ta = match ta with
     if debug_print_tacs then Printf.eprintf "auto.\n"
     else ();
     Auto.default_auto
+
+let print_subgoals lemma = Feedback.msg_notice (Proof.pr_proof (Declare.Proof.get lemma))
 
 (* Proves a goal, with a given scheme prover. *)
 let make_proof (id_po : Id.t) (fixfun_correct : Id.t) (env, id) lemma prover ps =

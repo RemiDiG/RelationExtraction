@@ -3,9 +3,9 @@
 ## Installation
 
 ### Prerequisites
-You need to have OCaml and Rocq >= 9.2.0.
+You need to have OCaml and Rocq >= 9.3.0.
 
-Tested with Rocq 9.2.0 and Ocaml 4.14.0.
+Tested with Rocq 9.3.0 and Ocaml 4.14.0.
 
 ### Building the plugin
 Simply type `./configure` then `make` in the plugin source directory. This will build the
